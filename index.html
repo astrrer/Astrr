@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>astrr.web | Precision Digital Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fcfcfc; color: #000; }
+        .reveal { opacity: 0; transform: translateY(20px); }
+        .bento-card { background: white; border: 1px solid #f0f0f0; border-radius: 24px; transition: all 0.4s ease; }
+        .modal-bg { display: none; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); }
+        .modal-active { display: flex !important; }
+    </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+    <div id="contactModal" class="modal-bg fixed inset-0 z-[100] items-center justify-center p-6">
+        <div class="bg-white w-full max-w-lg rounded-[2rem] p-8 md:p-12 shadow-2xl relative">
+            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-xl">✕</button>
+            <h2 class="text-3xl font-extrabold tracking-tighter mb-2">Start a Project</h2>
+            <p class="text-gray-500 mb-8 text-sm">Tell me about your vision. I'll get back to you within 24 hours.</p>
+            
+            <form 
+                action="https://formspree.io/f/xojyebya" 
+                method="POST" 
+                class="space-y-4"
+            >
+                <input 
+                    type="text" 
+                    name="name" 
+                    required 
+                    placeholder="Your Name" 
+                    class="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-black transition"
+                >
+                <input 
+                    type="email" 
+                    name="email" 
+                    required 
+                    placeholder="Email Address" 
+                    class="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-black transition"
+                >
+                <textarea 
+                    name="message" 
+                    required 
+                    placeholder="Tell me about your project..." 
+                    rows="4" 
+                    class="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-black transition"
+                ></textarea>
+                
+                <button 
+                    type="submit" 
+                    class="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition"
+                >
+                    Send Inquiry
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <nav class="hidden md:flex fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-gray-100 h-20 items-center justify-between px-12">
+        <div class="text-xl font-extrabold tracking-tighter uppercase">astrr<span class="font-light text-gray-400">.web</span></div>
+        <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <a href="#process" class="hover:text-black transition">Process</a>
+            <a href="#work" class="hover:text-black transition">Capabilities</a>
+            <button onclick="toggleModal()" class="hover:text-black transition uppercase">Inquire</button>
+        </div>
+    </nav>
+
+    <div class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] bg-black/90 backdrop-blur-lg rounded-2xl p-4 flex justify-around items-center text-white shadow-2xl">
+        <a href="#top" class="text-[10px] font-bold uppercase tracking-widest">Home</a>
+        <a href="#process" class="text-[10px] font-bold uppercase tracking-widest">Process</a>
+        <button onclick="toggleModal()" class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Inquire</button>
+    </div>
+
+    <section id="top" class="pt-32 md:pt-52 pb-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="reveal">
+                <div class="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-600 mb-6">Independent Studio</div>
+                <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[0.9] mb-10">
+                    Bespoke web <br class="hidden md:block"> architecture <br> <span class="text-gray-300 italic">for the bold.</span>
+                </h1>
+                <p class="text-lg md:text-2xl text-gray-500 font-light max-w-2xl leading-relaxed mb-12">
+                    astrr.web builds high-performance digital environments that prioritize technical excellence over empty trends. 
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="toggleModal()" class="bg-black text-white px-8 py-4 rounded-xl font-bold text-sm hover:bg-gray-800 transition">Start Building</button>
+                    <div class="flex items-center gap-3 px-2">
+                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Booking for Q3 2026</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-24 px-6 bg-white border-y border-gray-100">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400 mb-16">The Working Philosophy</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">
+                <div class="reveal">
+                    <span class="text-4xl font-light text-gray-200">01</span>
+                    <h3 class="text-xl font-bold mt-4 mb-4">Discovery</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Mapping your brand's core objective to ensure every line of code serves a business purpose.</p>
+                </div>
+                <div class="reveal">
+                    <span class="text-4xl font-light text-gray-200">02</span>
+                    <h3 class="text-xl font-bold mt-4 mb-4">Engineering</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Visual systems meet high-end logic. Built for every screen, optimized for one result: growth.</p>
+                </div>
+                <div class="reveal">
+                    <span class="text-4xl font-light text-gray-200">03</span>
+                    <h3 class="text-xl font-bold mt-4 mb-4">Production</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Launching on secure, global infrastructure with industry-leading speed scores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div class="reveal md:col-span-8 bento-card p-8 md:p-12 flex flex-col justify-between min-h-[400px]">
+                    <h3 class="text-3xl font-bold tracking-tight">Enterprise Level <br>Performance Audits</h3>
+                    <p class="text-gray-400 max-w-md">Fixing slow load times and optimizing SEO architecture for existing businesses.</p>
+                </div>
+                <div class="reveal md:col-span-4 bento-card p-8 bg-blue-600 border-none text-white flex flex-col justify-between">
+                    <div class="text-6xl font-extrabold tracking-tighter">100</div>
+                    <p class="text-sm opacity-80">Guaranteed performance scores on launch.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 text-center">
+        <h2 class="text-xs font-bold uppercase tracking-[0.4em] text-gray-400 mb-8">Ready to start?</h2>
+        <button onclick="toggleModal()" class="text-4xl md:text-7xl font-extrabold hover:text-blue-600 transition-colors underline underline-offset-8">@astrr.web   </button>
+    </section>
+
+    <footer class="py-20 text-center opacity-30 text-[10px] font-bold tracking-[0.3em] uppercase">
+        astrr.web &copy; 2026
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Modal Toggle Function
+        function toggleModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.toggle('modal-active');
+        }
+
+        // Close modal when clicking outside of the content
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                toggleModal();
+            }
+        }
+
+        // Animation Logic
+        gsap.utils.toArray('.reveal').forEach((elem) => {
+            gsap.fromTo(elem, 
+                { opacity: 0, y: 30 },
+                { 
+                    scrollTrigger: {
+                        trigger: elem,
+                        start: "top 92%",
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.8,
+                    ease: "power2.out"
+                }
+            );
+        });
+    </script>
+</body>
+</html>
