@@ -10,54 +10,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
     <style>
         html { scroll-behavior: smooth; }
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fcfcfc; color: #000; }
-        .reveal { opacity: 0; transform: translateY(20px); }
-        .bento-card { background: white; border: 1px solid #f0f0f0; border-radius: 24px; transition: all 0.4s ease; }
-        .modal-bg { display: none; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fcfcfc; color: #000; overflow-x: hidden; }
+        .reveal { opacity: 0; transform: translateY(30px); }
+        .bento-card { background: white; border: 1px solid #f0f0f0; border-radius: 32px; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
+        .bento-card:hover { border-color: #000; transform: translateY(-5px); shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .modal-bg { display: none; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); }
         .modal-active { display: flex !important; }
+        .tag { background: #f8f9fa; color: #666; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; border: 1px solid #eee; }
     </style>
 </head>
 <body class="antialiased selection:bg-black selection:text-white">
 
-    <div id="contactModal" class="modal-bg fixed inset-0 z-[100] items-center justify-center p-6">
-        <div class="bg-white w-full max-w-lg rounded-[2rem] p-8 md:p-12 shadow-2xl relative">
-            <button onclick="toggleModal()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-xl">✕</button>
-            <h2 class="text-3xl font-extrabold tracking-tighter mb-2">Start a Project</h2>
-            <p class="text-gray-500 mb-8 text-sm">Tell me about your vision. I'll get back to you within 24 hours.</p>
+    <div id="contactModal" class="modal-bg fixed inset-0 z-[100] items-center justify-center p-4">
+        <div class="bg-white w-full max-w-lg rounded-[2.5rem] p-8 md:p-12 shadow-2xl relative">
+            <button onclick="toggleModal()" class="absolute top-8 right-8 text-gray-400 hover:text-black transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <h2 class="text-4xl font-extrabold tracking-tighter mb-2">Let's build.</h2>
+            <p class="text-gray-500 mb-8 text-sm">Briefly describe your project and I'll get back to you within 24 hours.</p>
             
-            <form 
-                action="https://formspree.io/f/xojyebya" 
-                method="POST" 
-                class="space-y-4"
-            >
-                <input 
-                    type="text" 
-                    name="name" 
-                    required 
-                    placeholder="Your Name" 
-                    class="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-black transition"
-                >
-                <input 
-                    type="email" 
-                    name="email" 
-                    required 
-                    placeholder="Email Address" 
-                    class="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-black transition"
-                >
-                <textarea 
-                    name="message" 
-                    required 
-                    placeholder="Tell me about your project..." 
-                    rows="4" 
-                    class="w-full p-4 bg-gray-50 border border-gray-100 rounded-xl focus:outline-none focus:border-black transition"
-                ></textarea>
-                
-                <button 
-                    type="submit" 
-                    class="w-full bg-black text-white py-4 rounded-xl font-bold hover:bg-gray-800 transition"
-                >
-                    Send Inquiry
-                </button>
+            <form action="https://formspree.io/f/xojyebya" method="POST" class="space-y-4">
+                <input type="text" name="name" required placeholder="Name" class="w-full p-5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:border-black transition">
+                <input type="email" name="email" required placeholder="Email" class="w-full p-5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:border-black transition">
+                <textarea name="message" required placeholder="Project Details..." rows="4" class="w-full p-5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:border-black transition"></textarea>
+                <button type="submit" class="w-full bg-black text-white py-5 rounded-2xl font-bold text-lg hover:scale-[0.98] transition-all">Send Inquiry</button>
             </form>
         </div>
     </div>
@@ -65,118 +41,160 @@
     <nav class="hidden md:flex fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-gray-100 h-20 items-center justify-between px-12">
         <div class="text-xl font-extrabold tracking-tighter uppercase">astrr<span class="font-light text-gray-400">.web</span></div>
         <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
-            <a href="#process" class="hover:text-black transition">Process</a>
+            <a href="#process" class="hover:text-black transition">Methodology</a>
             <a href="#work" class="hover:text-black transition">Capabilities</a>
             <button onclick="toggleModal()" class="hover:text-black transition uppercase">Inquire</button>
         </div>
     </nav>
 
-    <div class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] bg-black/90 backdrop-blur-lg rounded-2xl p-4 flex justify-around items-center text-white shadow-2xl">
-        <a href="#top" class="text-[10px] font-bold uppercase tracking-widest">Home</a>
-        <a href="#process" class="text-[10px] font-bold uppercase tracking-widest">Process</a>
-        <button onclick="toggleModal()" class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Inquire</button>
+    <div class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[85%] bg-black/90 backdrop-blur-xl rounded-3xl p-4 flex justify-around items-center text-white shadow-2xl border border-white/10">
+        <a href="#top" class="text-[10px] font-bold uppercase tracking-widest opacity-60 hover:opacity-100">Home</a>
+        <a href="#work" class="text-[10px] font-bold uppercase tracking-widest opacity-60 hover:opacity-100">Work</a>
+        <button onclick="toggleModal()" class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Start Project</button>
     </div>
 
-    <section id="top" class="pt-32 md:pt-52 pb-20 px-6">
+    <section id="top" class="pt-32 md:pt-60 pb-24 px-6">
         <div class="max-w-7xl mx-auto">
             <div class="reveal">
-                <div class="text-[10px] font-bold uppercase tracking-[0.4em] text-blue-600 mb-6">Independent Studio</div>
-                <h1 class="text-5xl md:text-8xl font-extrabold tracking-tighter leading-[0.9] mb-10">
+                <div class="tag mb-8">Available for 2026 builds</div>
+                <h1 class="text-5xl md:text-9xl font-extrabold tracking-tighter leading-[0.85] mb-12">
                     Bespoke web <br class="hidden md:block"> architecture <br> <span class="text-gray-300 italic">for the bold.</span>
                 </h1>
-                <p class="text-lg md:text-2xl text-gray-500 font-light max-w-2xl leading-relaxed mb-12">
+                <p class="text-xl md:text-3xl text-gray-500 font-light max-w-3xl leading-relaxed mb-16">
                     astrr.web builds high-performance digital environments that prioritize technical excellence over empty trends. 
                 </p>
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <button onclick="toggleModal()" class="bg-black text-white px-8 py-4 rounded-xl font-bold text-sm hover:bg-gray-800 transition">Start Building</button>
-                    <div class="flex items-center gap-3 px-2">
-                        <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Booking for Q3 2026</span>
+                <div class="flex flex-wrap items-center gap-8">
+                    <button onclick="toggleModal()" class="bg-black text-white px-10 py-5 rounded-2xl font-bold text-sm hover:bg-gray-800 transition shadow-xl shadow-black/10">Start Building</button>
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">Current Site Speed: 99%</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="process" class="py-24 px-6 bg-white border-y border-gray-100">
+    <section id="process" class="py-32 px-6 bg-white border-y border-gray-100">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-xs font-bold uppercase tracking-[0.3em] text-gray-400 mb-16">The Working Philosophy</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-20">
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.4em] text-blue-600 mb-20">The Working Philosophy</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-24">
                 <div class="reveal">
-                    <span class="text-4xl font-light text-gray-200">01</span>
-                    <h3 class="text-xl font-bold mt-4 mb-4">Discovery</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">Mapping your brand's core objective to ensure every line of code serves a business purpose.</p>
+                    <span class="text-5xl font-light text-gray-100 font-serif italic">01</span>
+                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight">Discovery</h3>
+                    <p class="text-gray-500 leading-relaxed font-light">We map your brand's core objective to ensure every line of code serves a business purpose. No bloat.</p>
                 </div>
                 <div class="reveal">
-                    <span class="text-4xl font-light text-gray-200">02</span>
-                    <h3 class="text-xl font-bold mt-4 mb-4">Engineering</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">Visual systems meet high-end logic. Built for every screen, optimized for one result: growth.</p>
+                    <span class="text-5xl font-light text-gray-100 font-serif italic">02</span>
+                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight">Engineering</h3>
+                    <p class="text-gray-500 leading-relaxed font-light">Visual systems meet high-end logic. Built for every screen, optimized for one result: growth.</p>
                 </div>
                 <div class="reveal">
-                    <span class="text-4xl font-light text-gray-200">03</span>
-                    <h3 class="text-xl font-bold mt-4 mb-4">Production</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed">Launching on secure, global infrastructure with industry-leading speed scores.</p>
+                    <span class="text-5xl font-light text-gray-100 font-serif italic">03</span>
+                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight">Production</h3>
+                    <p class="text-gray-500 leading-relaxed font-light">Launching on secure, global CDNs with industry-leading speed scores. Performance is non-negotiable.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="work" class="py-24 px-6">
+    <section id="work" class="py-32 px-6 bg-[#fafafa]">
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                <div class="reveal md:col-span-8 bento-card p-8 md:p-12 flex flex-col justify-between min-h-[400px]">
-                    <h3 class="text-3xl font-bold tracking-tight">Enterprise Level <br>Performance Audits</h3>
-                    <p class="text-gray-400 max-w-md">Fixing slow load times and optimizing SEO architecture for existing businesses.</p>
+                
+                <div class="reveal md:col-span-8 bento-card p-10 md:p-16 flex flex-col justify-between min-h-[450px]">
+                    <div>
+                        <h3 class="text-4xl font-extrabold tracking-tight mb-6">Technical Audits & <br>Infrastructure</h3>
+                        <p class="text-gray-400 max-w-md text-lg font-light leading-relaxed">I analyze existing codebases to eliminate technical debt and maximize loading speeds for established brands.</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="tag">Performance</span>
+                        <span class="tag">SEO</span>
+                        <span class="tag">Scalability</span>
+                    </div>
                 </div>
-                <div class="reveal md:col-span-4 bento-card p-8 bg-blue-600 border-none text-white flex flex-col justify-between">
-                    <div class="text-6xl font-extrabold tracking-tighter">100</div>
-                    <p class="text-sm opacity-80">Guaranteed performance scores on launch.</p>
+
+                <div id="trigger-ring" class="reveal md:col-span-4 bento-card p-10 flex flex-col items-center justify-center text-center">
+                    <div class="relative w-48 h-48 mb-8 flex items-center justify-center">
+                        <svg class="absolute transform -rotate-90 w-full h-full">
+                            <circle cx="96" cy="96" r="80" stroke="currentColor" stroke-width="8" fill="transparent" class="text-gray-100" />
+                            <circle id="progress-ring" cx="96" cy="96" r="80" stroke="currentColor" stroke-width="10" fill="transparent" 
+                                stroke-dasharray="502.6" stroke-dashoffset="502.6"
+                                class="text-blue-600 transition-all duration-[1500ms] ease-out" />
+                        </svg>
+                        <div class="text-6xl font-black tracking-tighter" id="counter">0</div>
+                    </div>
+                    <p class="text-[10px] uppercase font-bold text-gray-400 tracking-[0.3em]">Performance Score</p>
+                </div>
+
+                <div class="reveal md:col-span-6 bento-card p-10 min-h-[320px] flex flex-col justify-between">
+                    <h3 class="text-2xl font-bold tracking-tight">Custom E-Commerce</h3>
+                    <p class="text-gray-500 font-light">Bespoke shopping experiences built with Shopify Liquid or Headless React frameworks.</p>
+                </div>
+                <div class="reveal md:col-span-6 bento-card p-10 min-h-[320px] flex flex-col justify-between">
+                    <h3 class="text-2xl font-bold tracking-tight">UI/UX Engineering</h3>
+                    <p class="text-gray-500 font-light">From Figma prototypes to production-ready applications. Focused on interaction design.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="py-32 px-6 text-center">
-        <h2 class="text-xs font-bold uppercase tracking-[0.4em] text-gray-400 mb-8">Ready to start?</h2>
-        <button onclick="toggleModal()" class="text-4xl md:text-7xl font-extrabold hover:text-blue-600 transition-colors underline underline-offset-8">@astrr.web   </button>
+    <section class="py-48 px-6 text-center">
+        <div class="reveal">
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.5em] text-gray-400 mb-12">Ready to initiate?</h2>
+            <button onclick="toggleModal()" class="text-4xl md:text-8xl font-extrabold hover:text-blue-600 transition-all duration-500 underline underline-offset-[16px] decoration-1 hover:decoration-4">
+                @astrr.web
+            </button>
+        </div>
     </section>
 
-    <footer class="py-20 text-center opacity-30 text-[10px] font-bold tracking-[0.3em] uppercase">
-        astrr.web &copy; 2026
+    <footer class="py-20 text-center opacity-20 text-[10px] font-bold tracking-[0.4em] uppercase border-t border-gray-100">
+        astrr.web &copy; 2026 / Precision Digital Construction
     </footer>
 
     <script>
         gsap.registerPlugin(ScrollTrigger);
 
-        // Modal Toggle Function
+        // Modal Function
         function toggleModal() {
-            const modal = document.getElementById('contactModal');
-            modal.classList.toggle('modal-active');
+            document.getElementById('contactModal').classList.toggle('modal-active');
         }
 
-        // Close modal when clicking outside of the content
-        window.onclick = function(event) {
+        // Close on Outside Click
+        window.onclick = function(e) {
             const modal = document.getElementById('contactModal');
-            if (event.target == modal) {
-                toggleModal();
-            }
+            if (e.target == modal) toggleModal();
         }
 
-        // Animation Logic
+        // Standard Revel Animations
         gsap.utils.toArray('.reveal').forEach((elem) => {
-            gsap.fromTo(elem, 
-                { opacity: 0, y: 30 },
-                { 
-                    scrollTrigger: {
-                        trigger: elem,
-                        start: "top 92%",
-                    },
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.8,
-                    ease: "power2.out"
-                }
-            );
+            gsap.fromTo(elem, { opacity: 0, y: 40 }, { 
+                scrollTrigger: { trigger: elem, start: "top 92%" },
+                opacity: 1, y: 0, duration: 1, ease: "power3.out"
+            });
+        });
+
+        // DYNAMIC RING LOGIC
+        const ring = document.getElementById('progress-ring');
+        const counter = document.getElementById('counter');
+        
+        ScrollTrigger.create({
+            trigger: "#trigger-ring",
+            start: "top 70%",
+            onEnter: () => {
+                // Animate Ring (Fill to 100%)
+                ring.style.strokeDashoffset = 0;
+                
+                // Animate Number (0 to 100)
+                let count = { val: 0 };
+                gsap.to(count, {
+                    val: 100,
+                    duration: 2,
+                    ease: "power2.out",
+                    onUpdate: () => {
+                        counter.innerText = Math.floor(count.val);
+                    }
+                });
+            }
         });
     </script>
 </body>
