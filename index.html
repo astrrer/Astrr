@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>astrr.web | Digital Construction</title>
+    <title>astrr.web | Precision Digital Construction</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
@@ -13,10 +13,12 @@
         body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fcfcfc; color: #000; overflow-x: hidden; }
         .reveal { opacity: 0; transform: translateY(30px); }
         .bento-card { background: white; border: 1px solid #f0f0f0; border-radius: 32px; transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); }
-        .bento-card:hover { border-color: #000; transform: translateY(-5px); shadow: 0 20px 40px rgba(0,0,0,0.05); }
+        .bento-card:hover { border-color: #000; transform: translateY(-5px); }
         .modal-bg { display: none; background: rgba(0,0,0,0.6); backdrop-filter: blur(12px); }
         .modal-active { display: flex !important; }
         .tag { background: #f8f9fa; color: #666; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 14px; border-radius: 100px; border: 1px solid #eee; }
+        .lang-btn { cursor: pointer; transition: all 0.3s; }
+        .lang-btn.active { color: #000; font-weight: 800; }
     </style>
 </head>
 <body class="antialiased selection:bg-black selection:text-white">
@@ -26,48 +28,54 @@
             <button onclick="toggleModal()" class="absolute top-8 right-8 text-gray-400 hover:text-black transition">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
             </button>
-            <h2 class="text-4xl font-extrabold tracking-tighter mb-2">Let's build.</h2>
-            <p class="text-gray-500 mb-8 text-sm">Briefly describe your project and I'll get back to you within 24 hours.</p>
+            <h2 class="text-4xl font-extrabold tracking-tighter mb-2" data-i18n="modal_title">Let's build.</h2>
+            <p class="text-gray-500 mb-8 text-sm" data-i18n="modal_desc">Briefly describe your project and I'll get back to you within 24 hours.</p>
             
             <form action="https://formspree.io/f/xojyebya" method="POST" class="space-y-4">
                 <input type="text" name="name" required placeholder="Name" class="w-full p-5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:border-black transition">
                 <input type="email" name="email" required placeholder="Email" class="w-full p-5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:border-black transition">
                 <textarea name="message" required placeholder="Project Details..." rows="4" class="w-full p-5 bg-gray-50 border border-gray-100 rounded-2xl focus:outline-none focus:border-black transition"></textarea>
-                <button type="submit" class="w-full bg-black text-white py-5 rounded-2xl font-bold text-lg hover:scale-[0.98] transition-all">Send Inquiry</button>
+                <button type="submit" class="w-full bg-black text-white py-5 rounded-2xl font-bold text-lg hover:scale-[0.98] transition-all" data-i18n="modal_btn">Send Inquiry</button>
             </form>
         </div>
     </div>
 
     <nav class="hidden md:flex fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-gray-100 h-20 items-center justify-between px-12">
         <div class="text-xl font-extrabold tracking-tighter uppercase">astrr<span class="font-light text-gray-400">.web</span></div>
-        <div class="flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
-            <a href="#process" class="hover:text-black transition">Methodology</a>
-            <a href="#work" class="hover:text-black transition">Capabilities</a>
-            <button onclick="toggleModal()" class="hover:text-black transition uppercase">Inquire</button>
+        <div class="flex items-center gap-10 text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">
+            <a href="#process" class="hover:text-black transition" data-i18n="nav_method">Methodology</a>
+            <a href="#work" class="hover:text-black transition" data-i18n="nav_cap">Capabilities</a>
+            <button onclick="toggleModal()" class="hover:text-black transition uppercase" data-i18n="nav_inquire">Inquire</button>
+            <div class="flex gap-2 border-l pl-8 ml-2 border-gray-200">
+                <button onclick="setLanguage('en')" id="en-btn" class="lang-btn active">EN</button>
+                <span class="text-gray-200">/</span>
+                <button onclick="setLanguage('fr')" id="fr-btn" class="lang-btn">FR</button>
+            </div>
         </div>
     </nav>
 
-    <div class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[85%] bg-black/90 backdrop-blur-xl rounded-3xl p-4 flex justify-around items-center text-white shadow-2xl border border-white/10">
-        <a href="#top" class="text-[10px] font-bold uppercase tracking-widest opacity-60 hover:opacity-100">Home</a>
-        <a href="#work" class="text-[10px] font-bold uppercase tracking-widest opacity-60 hover:opacity-100">Work</a>
-        <button onclick="toggleModal()" class="text-[10px] font-bold uppercase tracking-widest text-blue-400">Start Project</button>
+    <div class="md:hidden fixed bottom-8 left-1/2 -translate-x-1/2 z-50 w-[90%] bg-black/90 backdrop-blur-xl rounded-3xl p-4 flex justify-around items-center text-white shadow-2xl">
+        <button onclick="setLanguage('en')" class="text-[9px] font-bold uppercase tracking-widest opacity-60">EN</button>
+        <button onclick="setLanguage('fr')" class="text-[9px] font-bold uppercase tracking-widest opacity-60">FR</button>
+        <div class="w-[1px] h-4 bg-white/20"></div>
+        <button onclick="toggleModal()" class="text-[10px] font-bold uppercase tracking-widest text-blue-400" data-i18n="nav_start">Start Project</button>
     </div>
 
     <section id="top" class="pt-32 md:pt-60 pb-24 px-6">
         <div class="max-w-7xl mx-auto">
             <div class="reveal">
-                <div class="tag mb-8">Available for 2026 builds</div>
-                <h1 class="text-5xl md:text-9xl font-extrabold tracking-tighter leading-[0.85] mb-12">
+                <div class="tag mb-8" data-i18n="hero_tag">Available for 2026 builds</div>
+                <h1 class="text-5xl md:text-9xl font-extrabold tracking-tighter leading-[0.85] mb-12" data-i18n="hero_h1">
                     Bespoke web <br class="hidden md:block"> architecture <br> <span class="text-gray-300 italic">for the bold.</span>
                 </h1>
-                <p class="text-xl md:text-3xl text-gray-500 font-light max-w-3xl leading-relaxed mb-16">
+                <p class="text-xl md:text-3xl text-gray-500 font-light max-w-3xl leading-relaxed mb-16" data-i18n="hero_p">
                     astrr.web builds high-performance digital environments that prioritize technical excellence over empty trends. 
                 </p>
                 <div class="flex flex-wrap items-center gap-8">
-                    <button onclick="toggleModal()" class="bg-black text-white px-10 py-5 rounded-2xl font-bold text-sm hover:bg-gray-800 transition shadow-xl shadow-black/10">Start Building</button>
+                    <button onclick="toggleModal()" class="bg-black text-white px-10 py-5 rounded-2xl font-bold text-sm hover:bg-gray-800 transition shadow-xl shadow-black/10" data-i18n="btn_hero">Start Building</button>
                     <div class="flex items-center gap-3">
                         <div class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
-                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400">Current Site Speed: 99%</span>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-gray-400" data-i18n="speed_score">Current Site Speed: 99%</span>
                     </div>
                 </div>
             </div>
@@ -76,125 +84,119 @@
 
     <section id="process" class="py-32 px-6 bg-white border-y border-gray-100">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-[11px] font-bold uppercase tracking-[0.4em] text-blue-600 mb-20">The Working Philosophy</h2>
+            <h2 class="text-[11px] font-bold uppercase tracking-[0.4em] text-blue-600 mb-20" data-i18n="phil_title">The Working Philosophy</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-24">
                 <div class="reveal">
                     <span class="text-5xl font-light text-gray-100 font-serif italic">01</span>
-                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight">Discovery</h3>
-                    <p class="text-gray-500 leading-relaxed font-light">We map your brand's core objective to ensure every line of code serves a business purpose. No bloat.</p>
+                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight" data-i18n="phil_h1">Discovery</h3>
+                    <p class="text-gray-500 leading-relaxed font-light" data-i18n="phil_p1">We map your brand's core objective to ensure every line of code serves a business purpose. No bloat.</p>
                 </div>
                 <div class="reveal">
                     <span class="text-5xl font-light text-gray-100 font-serif italic">02</span>
-                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight">Engineering</h3>
-                    <p class="text-gray-500 leading-relaxed font-light">Visual systems meet high-end logic. Built for every screen, optimized for one result: growth.</p>
+                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight" data-i18n="phil_h2">Engineering</h3>
+                    <p class="text-gray-500 leading-relaxed font-light" data-i18n="phil_p2">Visual systems meet high-end logic. Built for every screen, optimized for one result: growth.</p>
                 </div>
                 <div class="reveal">
                     <span class="text-5xl font-light text-gray-100 font-serif italic">03</span>
-                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight">Production</h3>
-                    <p class="text-gray-500 leading-relaxed font-light">Launching on secure, global CDNs with industry-leading speed scores. Performance is non-negotiable.</p>
+                    <h3 class="text-2xl font-bold mt-6 mb-4 tracking-tight" data-i18n="phil_h3">Production</h3>
+                    <p class="text-gray-500 leading-relaxed font-light" data-i18n="phil_p3">Launching on secure, global CDNs with industry-leading speed scores. Performance is non-negotiable.</p>
                 </div>
             </div>
         </div>
     </section>
 
     <section id="work" class="py-32 px-6 bg-[#fafafa]">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-                
-                <div class="reveal md:col-span-8 bento-card p-10 md:p-16 flex flex-col justify-between min-h-[450px]">
-                    <div>
-                        <h3 class="text-4xl font-extrabold tracking-tight mb-6">Technical Audits & <br>Infrastructure</h3>
-                        <p class="text-gray-400 max-w-md text-lg font-light leading-relaxed">I analyze existing codebases to eliminate technical debt and maximize loading speeds for established brands.</p>
-                    </div>
-                    <div class="flex gap-3">
-                        <span class="tag">Performance</span>
-                        <span class="tag">SEO</span>
-                        <span class="tag">Scalability</span>
-                    </div>
-                </div>
-
-                <div id="trigger-ring" class="reveal md:col-span-4 bento-card p-10 flex flex-col items-center justify-center text-center">
-                    <div class="relative w-48 h-48 mb-8 flex items-center justify-center">
-                        <svg class="absolute transform -rotate-90 w-full h-full">
-                            <circle cx="96" cy="96" r="80" stroke="currentColor" stroke-width="8" fill="transparent" class="text-gray-100" />
-                            <circle id="progress-ring" cx="96" cy="96" r="80" stroke="currentColor" stroke-width="10" fill="transparent" 
-                                stroke-dasharray="502.6" stroke-dashoffset="502.6"
-                                class="text-blue-600 transition-all duration-[1500ms] ease-out" />
-                        </svg>
-                        <div class="text-6xl font-black tracking-tighter" id="counter">0</div>
-                    </div>
-                    <p class="text-[10px] uppercase font-bold text-gray-400 tracking-[0.3em]">Performance Score</p>
-                </div>
-
-                <div class="reveal md:col-span-6 bento-card p-10 min-h-[320px] flex flex-col justify-between">
-                    <h3 class="text-2xl font-bold tracking-tight">Custom E-Commerce</h3>
-                    <p class="text-gray-500 font-light">Bespoke shopping experiences built with Shopify Liquid or Headless React frameworks.</p>
-                </div>
-                <div class="reveal md:col-span-6 bento-card p-10 min-h-[320px] flex flex-col justify-between">
-                    <h3 class="text-2xl font-bold tracking-tight">UI/UX Engineering</h3>
-                    <p class="text-gray-500 font-light">From Figma prototypes to production-ready applications. Focused on interaction design.</p>
-                </div>
+        <div class="max-w-7xl mx-auto text-center border-t border-gray-100 pt-20">
+             <div class="reveal">
+                <h2 class="text-gray-400 uppercase tracking-[0.5em] text-[10px] mb-12" data-i18n="cta_tag">Ready to initiate?</h2>
+                <button onclick="toggleModal()" class="text-4xl md:text-8xl font-extrabold hover:text-blue-600 transition-all duration-500 underline underline-offset-[16px] decoration-1 hover:decoration-4">
+                    @astrr.web
+                </button>
             </div>
         </div>
     </section>
 
-    <section class="py-48 px-6 text-center">
-        <div class="reveal">
-            <h2 class="text-[11px] font-bold uppercase tracking-[0.5em] text-gray-400 mb-12">Ready to initiate?</h2>
-            <button onclick="toggleModal()" class="text-4xl md:text-8xl font-extrabold hover:text-blue-600 transition-all duration-500 underline underline-offset-[16px] decoration-1 hover:decoration-4">
-                @astrr.web
-            </button>
-        </div>
-    </section>
-
-    <footer class="py-20 text-center opacity-20 text-[10px] font-bold tracking-[0.4em] uppercase border-t border-gray-100">
+    <footer class="py-20 text-center opacity-20 text-[10px] font-bold tracking-[0.4em] uppercase border-t border-gray-100" data-i18n="footer">
         astrr.web &copy; 2026 / Precision Digital Construction
     </footer>
 
     <script>
+        const translations = {
+            en: {
+                nav_method: "Methodology",
+                nav_cap: "Capabilities",
+                nav_inquire: "Inquire",
+                nav_start: "Start Project",
+                hero_tag: "Available for 2026 builds",
+                hero_h1: "Bespoke web <br class='hidden md:block'> architecture <br> <span class='text-gray-300 italic'>for the bold.</span>",
+                hero_p: "astrr.web builds high-performance digital environments that prioritize technical excellence over empty trends.",
+                btn_hero: "Start Building",
+                speed_score: "Current Site Speed: 99%",
+                phil_title: "The Working Philosophy",
+                phil_h1: "Discovery",
+                phil_p1: "We map your brand's core objective to ensure every line of code serves a business purpose. No bloat.",
+                phil_h2: "Engineering",
+                phil_p2: "Visual systems meet high-end logic. Built for every screen, optimized for one result: growth.",
+                phil_h3: "Production",
+                phil_p3: "Launching on secure, global CDNs with industry-leading speed scores. Performance is non-negotiable.",
+                cta_tag: "Ready to initiate?",
+                footer: "astrr.web © 2026 / Precision Digital Construction",
+                modal_title: "Let's build.",
+                modal_desc: "Briefly describe your project and I'll get back to you within 24 hours.",
+                modal_btn: "Send Inquiry"
+            },
+            fr: {
+                nav_method: "Méthodologie",
+                nav_cap: "Capacités",
+                nav_inquire: "S'informer",
+                nav_start: "Démarrer Projet",
+                hero_tag: "Disponible pour projets 2026",
+                hero_h1: "Architecture web <br class='hidden md:block'> sur mesure <br> <span class='text-gray-300 italic'>pour l'élite.</span>",
+                hero_p: "astrr.web conçoit des environnements numériques de haute performance qui priorisent l'excellence technique.",
+                btn_hero: "Commencer l'œuvre",
+                speed_score: "Vitesse actuelle: 99%",
+                phil_title: "Philosophie de travail",
+                phil_h1: "Découverte",
+                phil_p1: "Nous définissons vos objectifs pour assurer que chaque ligne de code sert votre entreprise. Aucun surplus.",
+                phil_h2: "Ingénierie",
+                phil_p2: "Les systèmes visuels rencontrent la logique de pointe. Optimisé pour une seule chose: la croissance.",
+                phil_h3: "Production",
+                phil_p3: "Déploiement sur des réseaux mondiaux sécurisés avec des scores de vitesse inégalés.",
+                cta_tag: "Prêt à commencer?",
+                footer: "astrr.web © 2026 / Construction Numérique de Précision",
+                modal_title: "Bâtissons.",
+                modal_desc: "Décrivez votre projet et je vous répondrai dans les prochaines 24 heures.",
+                modal_btn: "Envoyer"
+            }
+        };
+
+        function setLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+            // Update button styles
+            document.getElementById('en-btn').classList.toggle('active', lang === 'en');
+            document.getElementById('fr-btn').classList.toggle('active', lang === 'fr');
+        }
+
         gsap.registerPlugin(ScrollTrigger);
 
-        // Modal Function
         function toggleModal() {
             document.getElementById('contactModal').classList.toggle('modal-active');
         }
 
-        // Close on Outside Click
         window.onclick = function(e) {
-            const modal = document.getElementById('contactModal');
-            if (e.target == modal) toggleModal();
+            if (e.target == document.getElementById('contactModal')) toggleModal();
         }
 
-        // Standard Revel Animations
         gsap.utils.toArray('.reveal').forEach((elem) => {
             gsap.fromTo(elem, { opacity: 0, y: 40 }, { 
                 scrollTrigger: { trigger: elem, start: "top 92%" },
                 opacity: 1, y: 0, duration: 1, ease: "power3.out"
             });
-        });
-
-        // DYNAMIC RING LOGIC
-        const ring = document.getElementById('progress-ring');
-        const counter = document.getElementById('counter');
-        
-        ScrollTrigger.create({
-            trigger: "#trigger-ring",
-            start: "top 70%",
-            onEnter: () => {
-                // Animate Ring (Fill to 100%)
-                ring.style.strokeDashoffset = 0;
-                
-                // Animate Number (0 to 100)
-                let count = { val: 0 };
-                gsap.to(count, {
-                    val: 100,
-                    duration: 2,
-                    ease: "power2.out",
-                    onUpdate: () => {
-                        counter.innerText = Math.floor(count.val);
-                    }
-                });
-            }
         });
     </script>
 </body>
